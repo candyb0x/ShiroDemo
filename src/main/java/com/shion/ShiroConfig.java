@@ -48,9 +48,8 @@ public class ShiroConfig {
     public CookieRememberMeManager rememberMeManager() {
         CookieRememberMeManager cookieRememberMeManager = new CookieRememberMeManager();
         // In Shiro 1.2.4, the default CipherKey is "kPH+bIxk5D2deZiIxcaaaA==".
-        // We do not need to set it explicitly to reproduce CVE-2016-4437, 
+        // We do not need to set it explicitly to reproduce CVE-2016-4437,
         // but explicit setting helps understand the vulnerability cause (Hardcoded Key).
-        cookieRememberMeManager.setCipherKey(Base64.decode("kPH+bIxk5D2deZiIxcaaaA=="));
         cookieRememberMeManager.setCookie(rememberMeCookie());
         return cookieRememberMeManager;
     }
@@ -58,6 +57,7 @@ public class ShiroConfig {
     @Bean
     public SimpleCookie rememberMeCookie() {
         SimpleCookie simpleCookie = new SimpleCookie("rememberMe");
+        simpleCookie.setHttpOnly(true);
         simpleCookie.setMaxAge(2592000); // 30 days
         return simpleCookie;
     }
